@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهران گاراژ - فروش موتورسیکلت آپاچی TVS 200cc</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #1d3557;
+            --accent-color: #a8dadc;
+            --light-color: #f1faee;
+            --dark-color: #2c3e50;
+            --garage-red: #c41e3a;
+            --garage-blue: #003f7f;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--garage-blue), var(--garage-red));
+            color: white;
+            padding: 20px 0;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background-color: white;
+            color: var(--garage-red);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+        
+        .logo-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border-right: 4px solid white;
+        }
+        
+        .contact-info p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--garage-red);
+        }
+        
+        .product-info h2 {
+            color: var(--garage-blue);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-image {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid #eee;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .product-image img:hover {
+            transform: scale(1.03);
+        }
+        
+        .price-tag {
+            background: linear-gradient(to right, var(--garage-red), #d93a4a);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(198, 30, 58, 0.3);
+        }
+        
+        .price-tag h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .specs-list {
+            list-style-type: none;
+            margin-top: 20px;
+        }
+        
+        .specs-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .specs-list li i {
+            color: var(--garage-red);
+            margin-left: 10px;
+            width: 25px;
+        }
+        
+        .order-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            background-color: white;
+            padding: 10px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 3px solid #eee;
+        }
+        
+        .step.active {
+            background-color: var(--garage-red);
+            color: white;
+            border-color: var(--garage-red);
+        }
+        
+        .step.completed {
+            background-color: var(--garage-blue);
+            color: white;
+            border-color: var(--garage-blue);
+        }
+        
+        .step i {
+            font-size: 1.5rem;
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 70px;
+            right: 0;
+            left: 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            border-top: 5px solid var(--garage-blue);
+        }
+        
+        .form-container h3 {
+            color: var(--garage-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--garage-red);
+            outline: none;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, var(--garage-blue), var(--garage-red));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s, transform 0.2s;
+            display: inline-block;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, var(--garage-red), var(--garage-blue));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .receipt {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            display: none;
+            border-top: 5px solid var(--garage-red);
+        }
+        
+        .receipt.active {
+            display: block;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .receipt-header h3 {
+            color: var(--garage-blue);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .store-name {
+            color: var(--garage-red);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .tracking-code {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            border: 2px dashed var(--garage-red);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tracking-code::before {
+            content: "تهران گاراژ";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--garage-red);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .tracking-code h4 {
+            color: var(--garage-blue);
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+        
+        .code {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: var(--garage-blue);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            margin: 15px 0;
+        }
+        
+        .receipt-details {
+            margin-top: 25px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .receipt-row.total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--garage-red);
+            border-bottom: 2px solid var(--dark-color);
+        }
+        
+        .delivery-info {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            border-right: 5px solid var(--garage-blue);
+        }
+        
+        .delivery-info h4 {
+            color: var(--garage-blue);
+            margin-bottom: 10px;
+        }
+        
+        .delivery-info i {
+            color: var(--garage-red);
+            margin-left: 8px;
+        }
+        
+        footer {
+            margin-top: 40px;
+            background: linear-gradient(to right, var(--garage-blue), #002a5c);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 15px 15px 0 0;
+            font-size: 0.9rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--garage-red);
+            font-size: 1.2rem;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 5px solid #ffc107;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            background-color: white;
+            color: var(--garage-blue);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border: 1px solid var(--garage-blue);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .contact-info {
+                border-right: none;
+                border-top: 4px solid white;
+                margin-top: 10px;
+            }
+            
+            .steps {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            .code {
+                font-size: 2rem;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>تهران گاراژ</h1>
+                        <p>مرکز تخصصی فروش موتورسیکلت در تهران</p>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                    <p><i class="fas fa-clock"></i> ساعت کاری: ۹ صبح تا ۹ شب</p>
+                    <p><i class="fas fa-map-marker-alt"></i> آدرس: تهران، میدان آزادی، بلوار شهید لشگری</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <section class="product-info">
+                <h2><i class="fas fa-motorcycle"></i> موتورسیکلت آپاچی TVS 200cc</h2>
+                
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="موتورسیکلت آپاچی TVS 200cc رنگ سفید">
+                </div>
+                
+                <div class="price-tag">
+                    <h3>۴۰۰,۰۰۰,۰۰۰ تومان</h3>
+                    <p>فروش ویژه با گارانتی ۲۴ ماهه</p>
+                </div>
+                
+                <p>موتورسیکلت آپاچی TVS 200cc مدل ۲۰۲۳ با طراحی مدرن و قدرتمند، مناسب برای سفرهای درون شهری و برون شهری با مصرف سوخت بهینه و راحتی بی‌نظیر.</p>
+                
+                <ul class="specs-list">
+                    <li><i class="fas fa-gas-pump"></i> حجم موتور: ۲۰۰ سی‌سی</li>
+                    <li><i class="fas fa-palette"></i> رنگ: سفید</li>
+                    <li><i class="fas fa-tachometer-alt"></i> حداکثر سرعت: ۱۴۰ کیلومتر بر ساعت</li>
+                    <li><i class="fas fa-bolt"></i> سیستم استارت: الکتریکی و پای‌ایست</li>
+                    <li><i class="fas fa-oil-can"></i> مصرف سوخت: ۳۰ کیلومتر در لیتر</li>
+                    <li><i class="fas fa-shield-alt"></i> گارانتی: ۲۴ ماهه شرکتی</li>
+                    <li><i class="fas fa-cogs"></i> گیربکس: ۵ دنده</li>
+                    <li><i class="fas fa-weight"></i> وزن: ۱۵۰ کیلوگرم</li>
+                </ul>
+                
+                <div class="note">
+                    <i class="fas fa-info-circle"></i> <strong>توجه:</strong> این محصول به صورت کاملاً صفر و با ضمانت اصلی از نمایندگی تهران گاراژ عرضه می‌شود.
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method">پرداخت آنلاین</div>
+                    <div class="payment-method">کارت به کارت</div>
+                    <div class="payment-method">پرداخت در محل</div>
+                </div>
+            </section>
+            
+            <section class="order-section">
+                <div class="steps">
+                    <div class="step completed">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div class="step-label">انتخاب محصول</div>
+                    </div>
+                    <div class="step active">
+                        <i class="fas fa-user-edit"></i>
+                        <div class="step-label">ثبت اطلاعات</div>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-receipt"></i>
+                        <div class="step-label">فاکتور و کد پیگیری</div>
+                    </div>
+                </div>
+                
+                <div class="form-container" id="formContainer">
+                    <h3><i class="fas fa-edit"></i> ثبت اطلاعات خریدار</h3>
+                    <form id="purchaseForm">
+                        <div class="form-group">
+                            <label for="fullName">نام و نام خانوادگی:</label>
+                            <input type="text" id="fullName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">شماره تماس:</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">آدرس ایمیل:</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">آدرس کامل تحویل:</label>
+                            <textarea id="address" class="form-control" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="city">شهر:</label>
+                            <input type="text" id="city" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="postalCode">کد پستی:</label>
+                            <input type="text" id="postalCode" class="form-control" required>
+                        </div>
+                        
+                        <div class="note">
+                            <i class="fas fa-exclamation-circle"></i> پس از ثبت اطلاعات، کد پیگیری و فاکتور خرید نمایش داده خواهد شد.
+                        </div>
+                        
+                        <button type="submit" class="btn" id="submitBtn">
+                            <i class="fas fa-check-circle"></i> ثبت اطلاعات و مشاهده فاکتور
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="receipt" id="receipt">
+                    <div class="receipt-header">
+                        <h3>فاکتور خرید <span class="store-name">تهران گاراژ</span></h3>
+                        <p>با تشکر از اعتماد شما به تهران گاراژ، اطلاعات سفارش شما ثبت شد.</p>
+                   
